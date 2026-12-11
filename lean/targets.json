@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-035221-F822-HardinSevenRowOrderTwentyEightRecurrence",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $a(k)=T(7,k)$ be the number of arrays of seven rows and $k$ columns that satisfy the rules below. Hardin’s empirical assertion is that there exist integers $c_1,\\ldots,c_{28}$ with $c_{28}\\ne 0$ such that, for every integer width $k\\ge 35$,\n$$\na(k)=\\sum_{j=1}^{28} c_j\\,a(k-j).\n$$",
+          "title": "Hardin’s order-28 recurrence conjecture for seven-row arrays",
+          "value": "The conjecture asks whether a single fixed set of integer coefficients of the specified order governs the entire tail of the seven-row count."
+        },
+        "zh": {
+          "statement": "设 $a(k)=T(7,k)$ 为满足下列规则的七行 $k$ 列数组的个数。Hardin 的经验断言是，存在整数 $c_1,\\ldots,c_{28}$，且 $c_{28}\\ne 0$，使得对每个整数宽度 $k\\ge 35$ 都有\n$$\na(k)=\\sum_{j=1}^{28} c_j\\,a(k-j).\n$$",
+          "title": "Hardin 的七行数组二十八阶递推猜想",
+          "value": "该猜想询问同一组固定整数系数能否给出指定阶数的递推，并支配七行计数从规定宽度起的全部后续项。"
+        }
+      },
+      "source": {
+        "authors": [
+          "R. H. Hardin"
+        ],
+        "locator": "OEIS A233256. The seventh entry in the empirical row list in the FORMULA section. The NAME defines the array count, and COMMENTS displays the first values in row seven.",
+        "path": "README.md",
+        "prior_credit": "The entry credits R. H. Hardin. Its empirical note gives the recurrence order and the starting width for row seven.",
+        "revision": "953ea917512290e8c134883d4327455b937ed896",
+        "sha256": "4a5b0768ea9a2be2bcb9e623ee522b7bbf6d45afbe881e86abe36bc49418cb51"
+      },
+      "state": "preparing",
+      "target_digest": "85093fbbfb9c17ff0409fb234ff98f7b9630958254e86aaab98f5417d8c191f0"
+    }
+  }
 }
