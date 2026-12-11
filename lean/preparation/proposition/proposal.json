@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $a(k)=T(7,k)$ be the number of arrays of seven rows and $k$ columns that satisfy the rules below.",
+      "id": "count-seven-row-arrays",
+      "lean_fragment": "let count : ℕ → ℤ := fun width =>\n    (Nat.card {A : Fin 7 × Fin width → Fin 6 //",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each positive width $k$, use entries in $\\{0,1,2,3,4,5\\}$ and number rows and columns from zero. The upper-left entry is $0$.",
+      "id": "colours-and-corner",
+      "lean_fragment": "A : Fin 7 × Fin width → Fin 6 //\n      (∃ j : Fin width, j.val = 0 ∧ A (0, j) = 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "At every horizontal pair $(r,j),(r,j+1)$ and every antidiagonal pair $(r,j+1),(r+1,j)$ within the array, the two entries are unequal and their sum differs from $5$.",
+      "id": "horizontal-and-antidiagonal-exclusion",
+      "lean_fragment": "(∀ (j : Fin width) (h : j.val + 1 < width) (r s : Fin 7),\n        (r = s ∨ r.val = s.val + 1) →\n          A (r, j) ≠ A (s, ⟨j.val + 1, h⟩) ∧\n          (A (r, j)).val + (A (s, ⟨j.val + 1, h⟩)).val ≠ 5)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Read the array from left to right in each row and from top to bottom across rows. Every occurrence of $2$, $3$ or $4$ must have a strictly earlier $1$, and every occurrence of $3$ must have a strictly earlier $2$. Colours may be absent. Count every array satisfying these rules once.",
+      "id": "row-major-normalization",
+      "lean_fragment": "(∀ p : Fin 7 × Fin width,\n        ((A p = 2 ∨ A p = 3 ∨ A p = 4) →\n          ∃ q : Fin 7 × Fin width,\n            q.1.val * width + q.2.val < p.1.val * width + p.2.val ∧ A q = 1) ∧\n        (A p = 3 →\n          ∃ q : Fin 7 × Fin width,\n            q.1.val * width + q.2.val < p.1.val * width + p.2.val ∧ A q = 2))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Hardin’s empirical assertion is that there exist integers $c_1,\\ldots,c_{28}$ with $c_{28}\\ne 0$",
+      "id": "fixed-integer-order-twenty-eight",
+      "lean_fragment": "∃ coefficients : Fin 28 → ℤ,\n    coefficients 27 ≠ 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "such that, for every integer width $k\\ge 35$,\n$$\na(k)=\\sum_{j=1}^{28} c_j\\,a(k-j).\n$$",
+      "id": "universal-tail-recurrence",
+      "lean_fragment": "∀ width : ℕ, 35 ≤ width →\n      count width = Finset.univ.sum (fun i : Fin 28 =>\n        coefficients i * count (width - (i.val + 1)))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-953ea917512290e8c134883d4327455b937ed896",
+  "reading": {
+    "en": {
+      "contribution": "This target formalizes the seventh-row assertion using exact finite counts of normalized six-colour arrays. It asks whether one fixed set of twenty-eight integer coefficients with nonzero final coefficient satisfies the recurrence for every width from thirty-five onward.",
+      "credit": "R. H. Hardin is credited as the author of OEIS entry A233256, dated 6 December 2013. The seventh item in its empirical row list gives the order and cutoff. The empirical assertion has no separately printed author or date in the archived entry.",
+      "motivation": "Hardin’s empirical table records a recurrence order and a starting width for each small fixed number of rows. The seventh row suggests a homogeneous linear recurrence of order twenty-eight beginning at width thirty-five.",
+      "statement": "Let $a(k)=T(7,k)$ be the number of arrays of seven rows and $k$ columns that satisfy the rules below. Hardin’s empirical assertion is that there exist integers $c_1,\\ldots,c_{28}$ with $c_{28}\\ne 0$ such that, for every integer width $k\\ge 35$,\n$$\na(k)=\\sum_{j=1}^{28} c_j\\,a(k-j).\n$$",
+      "title": "Hardin’s order-28 recurrence conjecture for seven-row arrays"
+    },
+    "zh": {
+      "contribution": "本命题把第七行经验断言形式化为六色规范数组有限集合的精确计数，询问是否存在一组固定的二十八个整数系数，末项系数非零，且对宽度至少为三十五的每一项均满足递推。",
+      "credit": "整数数列在线百科全书 A233256 的作者栏署名 R. H. Hardin，条目日期为二零一三年十二月六日。第七条逐行经验公式给出阶数和起始宽度，存档中该条断言未单独注明作者或日期。",
+      "motivation": "Hardin 的经验计数表列出固定若干行时的递推阶数及起始宽度，其中第七行提示从宽度三十五开始存在二十八阶齐次线性递推。",
+      "statement": "设 $a(k)=T(7,k)$ 为满足下列规则的七行 $k$ 列数组的个数。Hardin 的经验断言是，存在整数 $c_1,\\ldots,c_{28}$，且 $c_{28}\\ne 0$，使得对每个整数宽度 $k\\ge 35$ 都有\n$$\na(k)=\\sum_{j=1}^{28} c_j\\,a(k-j).\n$$",
+      "title": "Hardin 的七行数组二十八阶递推猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-035221-F822-HardinSevenRowOrderTwentyEightRecurrence",
+  "review_scope": {
+    "boundary_cases": "The upper-left predicate uniquely selects column zero at positive widths and rejects the empty width. At width one no horizontal or antidiagonal pairs exist. The recursive tail begins at width thirty-five with its smallest predecessor width seven.",
+    "correspondence": {
+      "conclusion": "The target is the existence of a single integer coefficient family of length twenty-eight that gives the specified homogeneous recurrence at every width from thirty-five onward.",
+      "correspondence": "The zero-based coefficient index is advanced by one for its lag, the coefficient of index twenty-seven is the last coefficient, and the minimum width ensures that all earlier widths are positive. The finite subtype implements exactly the displayed array restrictions.",
+      "definitions": "The sequence is the finite cardinality of functions from seven rows and the specified width of columns to six colours, with upper-left zero, horizontal and antidiagonal pair exclusion, and strict row-major first-appearance rules.",
+      "hypotheses": "The fixed height is seven and widths are positive in the original array definition. The recurrence is required from width thirty-five and uses fixed integer coefficients, with the coefficient of the last lag nonzero.",
+      "reviewer": "site-review-gXSNrPc-5GssDoeBVNyAPbXU0_AIJSydSahMe4KMeng",
+      "scope": "The independent seventh-row entry is formalized according to the integer recurrence convention of the displayed surrounding formulas. The source provides an order and cutoff without explicit coefficients or a minimum-order assertion. The separate fixed-column and other fixed-row entries have their own coordinates.",
+      "source_statement": "OEIS A233256, archived NAME at line 131, empirical row list at lines 279 through 293, and AUTHOR at line 394. The seventh row is an independent empirical order-twenty-eight assertion with cutoff strictly greater than thirty-four."
+    },
+    "dependencies": "The target uses only Mathlib and finite cardinality, finite index types, integer arithmetic, and a finite sum. The recorded proofs for different fixed heights or fixed widths are separate results. Target elaboration and any solution verification are assigned to the service and repository CI.",
+    "domains": "The array index domain is the product of seven finite row indices and a natural width of finite column indices. Colours are natural values zero through five and sequence counts and coefficients are integers.",
+    "nonvacuity": "The source prints the counts at widths one through four, and admissible arrays exist at every positive width by repeating the same alternating zero and one row. The recurrence concerns an infinite tail and requires a nonzero last coefficient.",
+    "preparer": "site-publication-953ea917512290e8c134883d4327455b937ed896",
+    "reviewer": "site-review-gXSNrPc-5GssDoeBVNyAPbXU0_AIJSydSahMe4KMeng",
+    "source_sha256": "4a5b0768ea9a2be2bcb9e623ee522b7bbf6d45afbe881e86abe36bc49418cb51",
+    "target_digest": "85093fbbfb9c17ff0409fb234ff98f7b9630958254e86aaab98f5417d8c191f0"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "R. H. Hardin"
+    ],
+    "locator": "OEIS A233256. The seventh entry in the empirical row list in the FORMULA section. The NAME defines the array count, and COMMENTS displays the first values in row seven.",
+    "path": "README.md",
+    "prior_credit": "The entry credits R. H. Hardin. Its empirical note gives the recurrence order and the starting width for row seven.",
+    "revision": "953ea917512290e8c134883d4327455b937ed896",
+    "sha256": "4a5b0768ea9a2be2bcb9e623ee522b7bbf6d45afbe881e86abe36bc49418cb51"
+  },
+  "source_digest": "4a5b0768ea9a2be2bcb9e623ee522b7bbf6d45afbe881e86abe36bc49418cb51",
+  "sources": {
+    "README.md": {
+      "sha256": "4a5b0768ea9a2be2bcb9e623ee522b7bbf6d45afbe881e86abe36bc49418cb51"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let count : ℕ → ℤ := fun width =>\n    (Nat.card {A : Fin 7 × Fin width → Fin 6 //\n      (∃ j : Fin width, j.val = 0 ∧ A (0, j) = 0) ∧\n      (∀ (j : Fin width) (h : j.val + 1 < width) (r s : Fin 7),\n        (r = s ∨ r.val = s.val + 1) →\n          A (r, j) ≠ A (s, ⟨j.val + 1, h⟩) ∧\n          (A (r, j)).val + (A (s, ⟨j.val + 1, h⟩)).val ≠ 5) ∧\n      (∀ p : Fin 7 × Fin width,\n        ((A p = 2 ∨ A p = 3 ∨ A p = 4) →\n          ∃ q : Fin 7 × Fin width,\n            q.1.val * width + q.2.val < p.1.val * width + p.2.val ∧ A q = 1) ∧\n        (A p = 3 →\n          ∃ q : Fin 7 × Fin width,\n            q.1.val * width + q.2.val < p.1.val * width + p.2.val ∧ A q = 2))} : ℤ)\n  ∃ coefficients : Fin 28 → ℤ,\n    coefficients 27 ≠ 0 ∧\n    ∀ width : ℕ, 35 ≤ width →\n      count width = Finset.univ.sum (fun i : Fin 28 =>\n        coefficients i * count (width - (i.val + 1)))\n",
+    "state": "preparing",
+    "target_digest": "85093fbbfb9c17ff0409fb234ff98f7b9630958254e86aaab98f5417d8c191f0"
+  },
+  "target_id": "proposition"
+}
