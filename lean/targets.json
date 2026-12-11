@@ -24,6 +24,30 @@
           "value": "该猜想询问同一组固定整数系数能否给出指定阶数的递推，并支配七行计数从规定宽度起的全部后续项。"
         }
       },
+      "review": {
+        "boundary_cases": "The upper-left predicate uniquely selects column zero at positive widths and rejects the empty width. At width one no horizontal or antidiagonal pairs exist. The recursive tail begins at width thirty-five with its smallest predecessor width seven.",
+        "correspondence": {
+          "conclusion": "The target is the existence of a single integer coefficient family of length twenty-eight that gives the specified homogeneous recurrence at every width from thirty-five onward.",
+          "correspondence": "The zero-based coefficient index is advanced by one for its lag, the coefficient of index twenty-seven is the last coefficient, and the minimum width ensures that all earlier widths are positive. The finite subtype implements exactly the displayed array restrictions.",
+          "definitions": "The sequence is the finite cardinality of functions from seven rows and the specified width of columns to six colours, with upper-left zero, horizontal and antidiagonal pair exclusion, and strict row-major first-appearance rules.",
+          "hypotheses": "The fixed height is seven and widths are positive in the original array definition. The recurrence is required from width thirty-five and uses fixed integer coefficients, with the coefficient of the last lag nonzero.",
+          "reviewer": "site-review-gXSNrPc-5GssDoeBVNyAPbXU0_AIJSydSahMe4KMeng",
+          "scope": "The independent seventh-row entry is formalized according to the integer recurrence convention of the displayed surrounding formulas. The source provides an order and cutoff without explicit coefficients or a minimum-order assertion. The separate fixed-column and other fixed-row entries have their own coordinates.",
+          "source_statement": "OEIS A233256, archived NAME at line 131, empirical row list at lines 279 through 293, and AUTHOR at line 394. The seventh row is an independent empirical order-twenty-eight assertion with cutoff strictly greater than thirty-four."
+        },
+        "dependencies": "The target uses only Mathlib and finite cardinality, finite index types, integer arithmetic, and a finite sum. The recorded proofs for different fixed heights or fixed widths are separate results. Target elaboration and any solution verification are assigned to the service and repository CI.",
+        "domains": "The array index domain is the product of seven finite row indices and a natural width of finite column indices. Colours are natural values zero through five and sequence counts and coefficients are integers.",
+        "evidence": {
+          "audit_sha256": "2d7eb255a29e2aab68a3763163b4c61222d5074db863d966e1db0c6fd57f46f4",
+          "owner_pull_request": 1,
+          "proposal_sha256": "1565c95accb2dc7ca8bd2e7cb72601c5929dfef3b2b168df2d0ab7a1758f1872"
+        },
+        "nonvacuity": "The source prints the counts at widths one through four, and admissible arrays exist at every positive width by repeating the same alternating zero and one row. The recurrence concerns an infinite tail and requires a nonzero last coefficient.",
+        "preparer": "site-publication-953ea917512290e8c134883d4327455b937ed896",
+        "reviewer": "site-review-gXSNrPc-5GssDoeBVNyAPbXU0_AIJSydSahMe4KMeng",
+        "source_sha256": "4a5b0768ea9a2be2bcb9e623ee522b7bbf6d45afbe881e86abe36bc49418cb51",
+        "target_digest": "85093fbbfb9c17ff0409fb234ff98f7b9630958254e86aaab98f5417d8c191f0"
+      },
       "source": {
         "authors": [
           "R. H. Hardin"
@@ -34,7 +58,7 @@
         "revision": "953ea917512290e8c134883d4327455b937ed896",
         "sha256": "4a5b0768ea9a2be2bcb9e623ee522b7bbf6d45afbe881e86abe36bc49418cb51"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "85093fbbfb9c17ff0409fb234ff98f7b9630958254e86aaab98f5417d8c191f0"
     }
   }
