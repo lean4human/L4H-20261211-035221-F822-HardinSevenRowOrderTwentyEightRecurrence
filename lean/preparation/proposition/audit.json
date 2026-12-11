@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Width zero gives an empty admissible subtype because the required corner cannot exist. The recurrence only accesses widths at least seven.",
+      "clause": "count-seven-row-arrays",
+      "conclusion": "The count used at each occurrence of the sequence is precisely the cardinality of the finite set of admissible arrays.",
+      "definitions": "The subtype comprises the arrays obeying all three predicates. Nat.card counts its elements once, and the cast gives an integer count.",
+      "dependencies": "The function space between finite index types and the subtype of admissible arrays use Mathlib cardinality. The definition assumes no result about the recurrence.",
+      "hypotheses": "The height is fixed at seven and the width is a natural number. The accompanying predicates give the normalization and adjacency rules.",
+      "nonvacuity": "The original row-seven table begins at width one and lists 6896. There is a valid array of any positive width, for example every row alternating zero and one.",
+      "quantifiers": "For each width the count ranges over every function on the seven row indices and the specified column indices.",
+      "scope_and_credit": "A233256 NAME line 131 defines the two-dimensional count and COMMENTS line 216 specifies row seven. The source is credited to R. H. Hardin.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For width one the column of value zero is unique. For width zero the corner existential fails, and that width is outside all recurrence arguments.",
+      "clause": "colours-and-corner",
+      "conclusion": "The subtype includes exactly the arrays over the specified colours with the designated upper-left entry equal to zero, subject to its other conditions.",
+      "definitions": "Fin 6 represents the six integers from zero to five, and the row and column Fin indices use zero-based numbering.",
+      "dependencies": "The relevant Fin index values and equality are ordinary finite natural-number values, independent of any recurrence theorem.",
+      "hypotheses": "A positive width supplies a column of index zero. The corner predicate additionally requires the value at row zero and column zero to be zero.",
+      "nonvacuity": "Assigning zero to the upper-left cell is attainable. For instance all rows may have the same alternating zero and one pattern.",
+      "quantifiers": "All candidate arrays take values in the six-element colour set. The existential column index of value zero identifies the unique first column.",
+      "scope_and_credit": "The six colours and upper-left zero occur together in the NAME field of Hardin’s A233256 entry at line 131.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the last column there is no right neighbour and at width one all pair requirements are empty. The Fin row bounds prevent an antidiagonal crossing the array boundary.",
+      "clause": "horizontal-and-antidiagonal-exclusion",
+      "conclusion": "Each such pair must have distinct colours, and their ordinary natural-number sum cannot be five. Both exclusions are symmetric in the endpoints.",
+      "definitions": "The equality of row indices gives a horizontal pair. The left cell one row below the right cell gives the antidiagonal pair written in the README.",
+      "dependencies": "The comparisons of Fin values and the sum of their natural-number values express the exclusions directly using Mathlib. No graph counting formula is assumed.",
+      "hypotheses": "The proof argument for the right column index ensures both cells exist. Both row indices belong to the seven-element row type.",
+      "nonvacuity": "Repeated rows alternating zero and one satisfy both pair inequalities. The constraints impose an actual restriction for any width of at least two.",
+      "quantifiers": "The universal quantifiers cover every left column with an existing next column and every pair of valid row indices satisfying the horizontal or antidiagonal relation.",
+      "scope_and_credit": "The horizontal and antidiagonal exclusions come from the NAME field at line 131. The EXAMPLE at lines 309 through 315 shows arrays consistent with this orientation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A colour may be missing, in which case its occurrence-triggered condition imposes no witness. At width one earlier cells are exactly those in earlier rows.",
+      "clause": "row-major-normalization",
+      "conclusion": "The existence of the required earlier cells is equivalent to the source first-occurrence ordering when the respective colours occur. The counting subtype counts each satisfying function once.",
+      "definitions": "The index of a cell is its row index times the width plus its column index. Strict comparison of these indices implements row-major order.",
+      "dependencies": "The arithmetic of finite cell indices implements row-major ordering. The target uses direct occurrence witnesses and makes no assumption about a colour orbit size.",
+      "hypotheses": "Earlier occurrences must be within the same finite array. The first implication is triggered by colours two, three or four and the second by colour three.",
+      "nonvacuity": "Arrays using just zero and one satisfy the implications, including the alternating pattern compatible with both adjacency conditions.",
+      "quantifiers": "For every cell the respective implications ask for an earlier cell whenever the current colour is two, three or four, or additionally when it is three.",
+      "scope_and_credit": "A233256 NAME line 131 states the ordering of one before two, three and four and two before three in row-major order. This is Hardin’s normalization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first twenty-seven coefficients are unrestricted integers, and the final coefficient may have either sign provided it is nonzero.",
+      "clause": "fixed-integer-order-twenty-eight",
+      "conclusion": "The target asks for an order-twenty-eight integer recurrence with a nonzero last coefficient, as the usual finite-lag reading of the empirical order.",
+      "definitions": "Function indices zero through twenty-seven correspond to lags one through twenty-eight. The final coefficient is required to be nonzero.",
+      "dependencies": "The coefficient domain is the integers and the lag domain is finite. No candidate coefficient values or recurrence theorem are inserted as hypotheses.",
+      "hypotheses": "The surrounding empirical row formulas use homogeneous integer linear recurrences. The seventh-row note supplies the order and cutoff without listing the coefficients.",
+      "nonvacuity": "The last coefficient requirement excludes the all-zero coefficient choice. The same coefficients must satisfy infinitely many specified widths.",
+      "quantifiers": "One coefficient function is existentially quantified before the universal width quantifier, so the same twenty-eight integers serve for all widths.",
+      "scope_and_credit": "Hardin’s A233256 FORMULA lines 279 through 293 provide the empirical row list. The integer-coefficient convention is inferred from the nearby explicit recurrences. The phrase gives no least-order claim.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At width thirty-five the earlier widths range from seven through thirty-four. All later widths also exceed the largest lag, so natural subtraction is exact.",
+      "clause": "universal-tail-recurrence",
+      "conclusion": "The integer count at each eligible width equals the sum of each fixed integer coefficient multiplied by the count at the associated earlier width.",
+      "definitions": "Finset.univ sums the twenty-eight lagged terms exactly once. Adding one to the zero-based coefficient index converts it to the displayed positive lag.",
+      "dependencies": "The sum and multiplication use the integers, and the count is the finite cardinality defined in this target. No fixed-row proof is used to assume this equality.",
+      "hypotheses": "The lower bound is the integer interpretation of the strict cutoff greater than thirty-four in the source row-seven assertion.",
+      "nonvacuity": "The width domain contains thirty-five and every larger natural number. Admissible arrays exist at these widths, and the theorem demands an actual equality at each.",
+      "quantifiers": "For every natural width at least thirty-five the equality must hold with the single previously quantified coefficient function.",
+      "scope_and_credit": "The heading at line 279 fixes rows and the seventh entry at line 293 asserts order twenty-eight for index greater than thirty-four. The variable index there is the width.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "1565c95accb2dc7ca8bd2e7cb72601c5929dfef3b2b168df2d0ab7a1758f1872",
+  "repository": "lean4human/L4H-20261211-035221-F822-HardinSevenRowOrderTwentyEightRecurrence",
+  "reviewer_operation": "site-review-gXSNrPc-5GssDoeBVNyAPbXU0_AIJSydSahMe4KMeng",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The archived NAME, COMMENTS, FORMULA and AUTHOR fields give the normalized count, seven-row data, independently listed order and cutoff, and attribution. Every mathematical restriction of the seventh-row empirical entry is anchored in the frozen manuscript and mapped to the corresponding Lean fragment. The coefficients are existential over the integers following the nearby explicit row recurrences, and the tail begins at width thirty-five. The entry does not specify coefficients or claim minimality. The fixed-column entries, other fixed-row entries, and separately authored generating functions have their own scopes and cannot serve as proofs of this target.",
+  "source_digest": "4a5b0768ea9a2be2bcb9e623ee522b7bbf6d45afbe881e86abe36bc49418cb51",
+  "target_id": "proposition"
+}
