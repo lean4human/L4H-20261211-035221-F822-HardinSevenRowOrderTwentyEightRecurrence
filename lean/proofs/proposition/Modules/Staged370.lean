@@ -1,7 +1,5 @@
 import Recurrence
 namespace Hardin
-set_option maxRecDepth 20000
-set_option maxHeartbeats 6000000
 def equalT : Tree → Tree → Bool
   | .leaf a, .leaf b => a == b
   | .fork a b c, .fork x y z => equalT a x && equalT b y && equalT c z
